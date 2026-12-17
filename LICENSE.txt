@@ -1,16 +1,19 @@
-# ESPHome License
+# ESPHome MTP40F external component
 
+Copyright (c) 2025-2026 plplaaa2
 Copyright (c) 2019 ESPHome
 
-The ESPHome License is made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE.
-The C++/runtime codebase of the ESPHome project (file extensions .c, .cpp, .h, .hpp, .tcc, .ino) are
-published under the GPLv3 license. The python codebase and all other parts of this codebase are
-published under the MIT license.
+This repository follows the ESPHome licensing split by file type.
 
-Both MIT and GPLv3 licenses are attached to this document.
+- C++ runtime files (.c, .cpp, .h, .hpp, .tcc, .ino) are licensed under
+  the GNU General Public License, version 3 (GPLv3).
+- Python code and all other files are licensed under the MIT License.
+
+Both license texts follow.
 
 ## MIT License
 
+Copyright (c) 2025-2026 plplaaa2
 Copyright (c) 2019 ESPHome
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
