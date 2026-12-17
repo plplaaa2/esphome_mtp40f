@@ -57,7 +57,11 @@ To supply local pressure and monitor the reference, add these lines under the sa
 
 ### Calibration controls
 
-The optional switch changes automatic calibration at runtime. On reboot, the component reapplies `self_calibration`. The button sends a one-time 400 ppm calibration command. Only press it when the sensor has stabilized in a known 400 ppm reference environment. Calibrating in occupied indoor air can skew subsequent readings.
+**Automatic calibration switch** — Use the switch to change automatic baseline calibration until the next reboot. At every boot, the component sends the YAML setting (`self_calibration`, default `true`).
+
+At startup and after each toggle, the switch publishes the requested state only after receiving a reply with a valid checksum. If the command times out or the checksum fails, the component leaves the last published state unchanged. It does not independently read back the module's setting.
+
+**400 ppm calibration button** — The button sends a one-time command. Pressing it does not confirm that calibration has finished. Only press it when the sensor has stabilized in a known 400 ppm reference environment. Calibrating in occupied indoor air can skew subsequent readings.
 
 ```yaml
 switch:
@@ -73,6 +77,8 @@ button:
 ```
 
 ## References
+
+The protocol examples below may differ from the behavior of the module used to develop this component.
 
 [Module photo](https://github.com/user-attachments/assets/4f413618-9613-429e-9ac8-0ac42dc5b43b) · [Datasheet](https://robu.in/wp-content/uploads/2024/01/DataSheet-5.pdf) · [Basic protocol](basicprotocol.png) · [Command examples](guide.png)
 
