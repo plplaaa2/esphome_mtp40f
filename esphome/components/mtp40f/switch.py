@@ -1,19 +1,18 @@
 import esphome.codegen as cg
+from esphome.components import switch
 import esphome.config_validation as cv
-from esphome.components import switch, uart
-from esphome.const import CONF_ID
 
-mtp40f_ns = cg.esphome_ns.namespace("mtp40f")
-MTP40FComponent = mtp40f_ns.class_("MTP40FComponent", cg.PollingComponent, uart.UARTDevice)
-MTP40FSelfCalibrationSwitch = mtp40f_ns.class_("MTP40FSelfCalibrationSwitch", switch.Switch, cg.Component)
+from . import MTP40FComponent, mtp40f_ns
 
-CONFIG_SCHEMA = switch.switch_schema(MTP40FSelfCalibrationSwitch).extend({
-    cv.GenerateID(): cv.declare_id(MTP40FSelfCalibrationSwitch),
-    cv.Required("mtp40f_id"): cv.use_id(MTP40FComponent),
-})
+CONF_MTP40F_ID = "mtp40f_id"
+MTP40FSelfCalibrationSwitch = mtp40f_ns.class_("MTP40FSelfCalibrationSwitch", switch.Switch)
+
+CONFIG_SCHEMA = switch.switch_schema(MTP40FSelfCalibrationSwitch).extend(
+    {cv.Required(CONF_MTP40F_ID): cv.use_id(MTP40FComponent)}
+)
+
 
 async def to_code(config):
-    paren = await cg.get_variable(config["mtp40f_id"])
+    parent = await cg.get_variable(config[CONF_MTP40F_ID])
     var = await switch.new_switch(config)
-    cg.add(var.set_parent(paren))
-    await cg.register_component(var, config)
+    cg.add(var.set_parent(parent))
